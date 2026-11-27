@@ -94,8 +94,8 @@ export function ShowcasePage() {
       <header className="sticky top-0 z-50 border-b border-[var(--border-main)] bg-[var(--header-bg)] backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <a href="#top" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--status-success)]/50 bg-[#09090b] font-mono text-sm font-black text-[var(--status-success)]">
-              R
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg overflow-hidden border border-[var(--status-success)]/50 shrink-0">
+              <img src="/logo.png" alt="RepSync Logo" className="h-full w-full object-cover" />
             </div>
             <div className="flex items-center gap-2">
               <span className="text-sm font-black tracking-tight text-[var(--text-main)]">
@@ -754,8 +754,8 @@ export function ShowcasePage() {
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--status-success)]/50 bg-[#09090b] font-mono text-xs font-black text-[var(--status-success)]">
-                R
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg overflow-hidden border border-[var(--status-success)]/50 shrink-0">
+                <img src="/logo.png" alt="RepSync Logo" className="h-full w-full object-cover" />
               </div>
               <span className="text-sm font-black tracking-tight text-[var(--text-main)]">
                 REPSYNC
