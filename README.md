@@ -1,6 +1,6 @@
 # RepSync-Website
 
-Showcase website for the **RepSync Member App** ([LeiyJames/RepSync-App](https://github.com/LeiyJames/RepSync-App)) — highlighting features, interactive previews, gym pass pricing, and step-by-step pre-store installation instructions for Android APK sideloading and iOS Safari PWA setup.
+Showcase website for the **RepSync Mobile App** — highlighting features, gym pass pricing, and direct Android `.apk` download with step-by-step installation instructions.
 
 ## Local Development
 
@@ -18,9 +18,6 @@ npm run build
 npm run preview
 ```
 
-## Optional Environment Variables
+## Android APK Asset
 
-Copy `.env.example` to `.env` if you want to override the download or live web app links:
-
-- `VITE_APK_DOWNLOAD_URL` — direct `.apk` download URL (defaults to `https://github.com/LeiyJames/RepSync-App/releases`)
-- `VITE_WEB_APP_URL` — hosted Member Web PWA URL (defaults to `https://github.com/LeiyJames/RepSync`)
+Place or update the release APK at `public/downloads/RepSync.apk` (or set `VITE_APK_DOWNLOAD_URL` in `.env` to point to a hosted APK URL).

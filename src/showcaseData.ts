@@ -1,19 +1,3 @@
-export interface BranchTelemetry {
-  id: string;
-  shortName: string;
-  name: string;
-  address: string;
-  checkedIn: number;
-  capacity: number;
-  statusLabel: 'QUIET' | 'MODERATE' | 'BUSY';
-  splits: {
-    label: string;
-    count: number;
-    colorClass: string;
-    dotColor: string;
-  }[];
-}
-
 export interface FeatureHighlight {
   id: string;
   eyebrow: string;
@@ -57,15 +41,8 @@ export interface FaqItem {
 }
 
 const apkEnv = import.meta.env.VITE_APK_DOWNLOAD_URL?.trim();
-const webAppEnv = import.meta.env.VITE_WEB_APP_URL?.trim();
-
-export const REPO_URLS = {
-  appRepo: 'https://github.com/LeiyJames/RepSync-App',
-  appReleases: apkEnv || 'https://github.com/LeiyJames/RepSync-App/releases',
-  websiteRepo: 'https://github.com/LeiyJames/RepSync-Website',
-  webPlatformRepo: webAppEnv || 'https://github.com/LeiyJames/RepSync',
-  hasLiveWebAppUrl: Boolean(webAppEnv),
-} as const;
+export const APK_DOWNLOAD_PATH = apkEnv || '/downloads/RepSync.apk';
+export const APK_FILE_NAME = 'RepSync.apk';
 
 export const APP_STATS = [
   { value: '30s', label: 'Rotating TOTP QR Pass', detail: 'Screenshot-proof entry' },
@@ -73,54 +50,6 @@ export const APP_STATS = [
   { value: '< 2s', label: 'Kiosk Check-In Sync', detail: 'QR & RFID floor updates' },
   { value: '100%', label: 'Offline Ready', detail: 'Local log & check-in queue' },
 ] as const;
-
-export const BRANCH_PREVIEWS: BranchTelemetry[] = [
-  {
-    id: 'gym-001',
-    shortName: 'Makati',
-    name: 'RepSync Metro Fitness',
-    address: 'Level 2, Ayala Center, Makati City',
-    checkedIn: 24,
-    capacity: 50,
-    statusLabel: 'MODERATE',
-    splits: [
-      { label: 'Push', count: 8, colorClass: 'bg-rose-500', dotColor: '#ef4444' },
-      { label: 'Pull', count: 6, colorClass: 'bg-sky-500', dotColor: '#38bdf8' },
-      { label: 'Legs', count: 6, colorClass: 'bg-amber-500', dotColor: '#f59e0b' },
-      { label: 'Cardio', count: 4, colorClass: 'bg-emerald-500', dotColor: '#10b981' },
-    ],
-  },
-  {
-    id: 'gym-002',
-    shortName: 'Mandaluyong',
-    name: 'RepSync Iron Temple',
-    address: '45 Pioneer Street, Mandaluyong',
-    checkedIn: 14,
-    capacity: 40,
-    statusLabel: 'QUIET',
-    splits: [
-      { label: 'Push', count: 5, colorClass: 'bg-rose-500', dotColor: '#ef4444' },
-      { label: 'Pull', count: 4, colorClass: 'bg-sky-500', dotColor: '#38bdf8' },
-      { label: 'Legs', count: 3, colorClass: 'bg-amber-500', dotColor: '#f59e0b' },
-      { label: 'Cardio', count: 2, colorClass: 'bg-emerald-500', dotColor: '#10b981' },
-    ],
-  },
-  {
-    id: 'gym-003',
-    shortName: 'BGC',
-    name: 'RepSync Downtown Athletic',
-    address: '8th Ave, Bonifacio Global City',
-    checkedIn: 45,
-    capacity: 60,
-    statusLabel: 'BUSY',
-    splits: [
-      { label: 'Push', count: 14, colorClass: 'bg-rose-500', dotColor: '#ef4444' },
-      { label: 'Pull', count: 12, colorClass: 'bg-sky-500', dotColor: '#38bdf8' },
-      { label: 'Legs', count: 13, colorClass: 'bg-amber-500', dotColor: '#f59e0b' },
-      { label: 'Cardio', count: 6, colorClass: 'bg-emerald-500', dotColor: '#10b981' },
-    ],
-  },
-];
 
 export const FEATURE_HIGHLIGHTS: FeatureHighlight[] = [
   {
@@ -216,12 +145,12 @@ export const FEATURE_HIGHLIGHTS: FeatureHighlight[] = [
 ];
 
 export const RECOVERY_MUSCLES = [
-  { name: 'Chest (Pectorals)', readiness: 34, status: 'Fatigued', side: 'Front', note: 'Heavy bench volume 18h ago' },
-  { name: 'Triceps & Front Delts', readiness: 48, status: 'Recovering', side: 'Front', note: 'Secondary push fatigue' },
-  { name: 'Lats & Upper Back', readiness: 96, status: 'Fresh', side: 'Back', note: 'Optimal for Pull session' },
-  { name: 'Quads & Glutes', readiness: 91, status: 'Fresh', side: 'Front / Back', note: 'Fully recovered' },
-  { name: 'Biceps & Rear Delts', readiness: 89, status: 'Fresh', side: 'Front / Back', note: 'Ready for high intensity' },
-  { name: 'Core & Calves', readiness: 84, status: 'Ready', side: 'Front / Back', note: 'Good for accessory work' },
+  { name: 'Chest (Pectorals)', readiness: 34, status: 'Fatigued', note: 'Heavy bench volume 18h ago' },
+  { name: 'Triceps & Front Delts', readiness: 48, status: 'Recovering', note: 'Secondary push fatigue' },
+  { name: 'Lats & Upper Back', readiness: 96, status: 'Fresh', note: 'Optimal for Pull session' },
+  { name: 'Quads & Glutes', readiness: 91, status: 'Fresh', note: 'Fully recovered' },
+  { name: 'Biceps & Rear Delts', readiness: 89, status: 'Fresh', note: 'Ready for high intensity' },
+  { name: 'Core & Calves', readiness: 84, status: 'Ready', note: 'Good for accessory work' },
 ] as const;
 
 export const MEMBERSHIP_PLANS: MembershipPlan[] = [
@@ -231,9 +160,9 @@ export const MEMBERSHIP_PLANS: MembershipPlan[] = [
     durationLabel: '1 Month Pass',
     pricePhp: 1499,
     monthlyEquivalent: 1499,
-    description: 'Full IRON ACTIVE gym access and RepSync mobile companion with flexible month-to-month renewal.',
+    description: 'Full IRON ACTIVE gym access and RepSync mobile app with flexible month-to-month renewal.',
     features: [
-      'RepSync Companion App included free (Android, iOS PWA & Web)',
+      'RepSync Android Companion App included free',
       'Dynamic 30-second QR pass + RFID keyfob sync',
       'Live floor occupancy, 3D recovery map & PR tracking',
       'Pay via GCash, Maya, PayMongo Card, or Front Desk Cash',
@@ -275,90 +204,62 @@ export const MEMBERSHIP_PLANS: MembershipPlan[] = [
 export const ANDROID_INSTALL_STEPS: InstallStep[] = [
   {
     step: '01',
-    title: 'Download the RepSync Beta APK',
+    title: 'Tap "Download RepSync APK"',
     detail:
-      'Tap "Download Android APK" above to open the official GitHub Releases page and download the latest `.apk` package onto your phone (Android 6.0 / API 23 or higher).',
-    note: 'Package ID: com.repsync.repsync_mobile',
+      'Tap the download button to save RepSync.apk directly onto your Android phone (Android 6.0 / API 23 or higher).',
+    note: 'Direct APK download — no Play Store account required.',
   },
   {
     step: '02',
-    title: 'Open the APK & Enable "Install Unknown Apps"',
+    title: 'Open the Downloaded APK',
     detail:
-      'Tap the downloaded `.apk` from your browser notification or Files app. When Android warns that your browser/Files app isn’t allowed to install unknown apps, tap Settings → toggle on "Allow from this source" → navigate back.',
+      'When the download finishes, tap "Open" in your browser notification—or open RepSync.apk from your phone’s Files / Downloads folder.',
+    note: 'Android prompts an automatic installer dialog once tapped.',
+  },
+  {
+    step: '03',
+    title: 'Allow Installation & Confirm',
+    detail:
+      'If Android asks about "Install unknown apps", tap Settings, turn on "Allow from this source", go back, and tap Install (tap "More details -> Install anyway" if Play Protect checks it).',
     note: 'You can turn this toggle off again right after installing.',
   },
   {
-    step: '03',
-    title: 'Confirm Installation (Play Protect Prompt)',
-    detail:
-      'Tap Install. Because RepSync is not published on Google Play yet, Play Protect may show an "Unknown app" check—tap "More details" → "Install anyway" (or allow scanning).',
-    note: 'App only requests Internet & Camera permissions (used for kiosk QR scanning).',
-  },
-  {
     step: '04',
-    title: 'Launch RepSync & Tap "Demo Sign-In"',
+    title: 'Launch RepSync & Try Demo Mode',
     detail:
-      'Open RepSync from your app drawer. Don’t have a participating gym account yet? Tap "Demo Sign-In" on the login screen to explore every feature immediately—including the 3D recovery map and workout tracker.',
-  },
-];
-
-export const IOS_PWA_STEPS: InstallStep[] = [
-  {
-    step: '01',
-    title: 'Open the RepSync Web App in Safari',
-    detail:
-      'On your iPhone or iPad, launch Safari (important: Apple restricts Home Screen PWA installs to Safari, not in-app social browsers) and open the RepSync Member Web App.',
-  },
-  {
-    step: '02',
-    title: 'Tap the Safari Share Button',
-    detail:
-      'Tap the Share icon (the square with an upward arrow) along the bottom toolbar on iPhone or top bar on iPad.',
-  },
-  {
-    step: '03',
-    title: 'Select "Add to Home Screen"',
-    detail:
-      'Scroll down the share sheet, tap "Add to Home Screen", confirm the name "RepSync", and tap Add in the upper-right corner.',
-  },
-  {
-    step: '04',
-    title: 'Launch Full-Screen Like a Native App',
-    detail:
-      'Tap the new RepSync icon on your Home Screen. It opens standalone without Safari bars, supports offline workout logging, and works immediately in Demo Mode.',
-    note: 'Native iOS (.ipa / TestFlight) beta invites will be posted on GitHub Releases once Apple Developer review opens.',
+      'Open RepSync from your app drawer. Grant Camera access when prompted for QR scanning, and tap "Demo Sign-In" to explore every feature immediately.',
   },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    id: 'faq-safe',
+    id: 'faq-stores',
     question: 'Why isn’t RepSync on Google Play or the Apple App Store yet?',
     answer:
-      'RepSync is currently in active beta across pilot gyms before full store submission. Android users can install the open-source APK directly, and iPhone users can install the full-screen Safari Web App (PWA) or run the Flutter source build via Xcode.',
+      'RepSync is currently in pre-store beta testing across pilot gyms before full store submission. Android users can download and install the APK directly from this page. The iOS version is currently unavailable while Apple App Store / TestFlight distribution is being prepared.',
   },
   {
     id: 'faq-permissions',
-    question: 'Is the Android APK safe to sideload, and what permissions does it use?',
+    question: 'Is the Android APK safe to install, and what permissions does it request?',
     answer:
-      'Yes—the full Flutter source code is public at LeiyJames/RepSync-App. In AndroidManifest.xml, the app only requests INTERNET (for live floor sync) and CAMERA (only when you open the QR scanner at a gym kiosk). There are no background ad SDKs or trackers.',
+      'Yes. RepSync only requests Internet access (for live floor occupancy and pass syncing) and Camera access (only used when you scan a gym kiosk QR code). No background ad SDKs or invasive trackers are included.',
   },
   {
     id: 'faq-demo',
-    question: 'Can I test the app without an active gym membership?',
+    question: 'Can I try the app without an active gym membership?',
     answer:
-      'Yes! Both the Flutter Mobile App and the Web Member App include one-tap Demo Sign-In with offline fallback data. You can switch branches, generate rotating 30s QR passes, inspect the 3D muscle recovery map, log sets, and test mock GCash renewals without an account.',
+      'Yes. Tap "Demo Sign-In" on the login screen to test live branch occupancy, 30-second QR passes, the 3D muscle recovery map, workout set logging, and mock GCash pass renewals offline.',
   },
   {
     id: 'faq-pricing',
-    question: 'Do gym members have to pay extra to use the RepSync app?',
+    question: 'Do gym members have to pay extra to download or use the app?',
     answer:
-      'No. The RepSync Member Companion App is completely free (₱0) for members. The ₱1,499 / ₱4,047 / ₱7,645 pricing shown in the app reflects sample IRON ACTIVE gym membership passes renewed inside participating branches via GCash, Maya, or PayMongo.',
+      'No. Downloading and using the RepSync Member App is completely free (₱0). The ₱1,499 / ₱4,047 / ₱7,645 pricing shown represents sample IRON ACTIVE gym membership passes available inside participating branches.',
   },
   {
     id: 'faq-offline',
     question: 'What happens if gym Wi-Fi or mobile data drops mid-workout?',
     answer:
-      'RepSync saves your active workout sets, personal records, preferences, and pending check-ins locally on your device, and automatically syncs queued activity once connectivity returns.',
+      'RepSync stores your active workout sets, personal records, preferences, and pending check-ins locally on your device, and automatically syncs queued activity once connectivity returns.',
   },
 ];

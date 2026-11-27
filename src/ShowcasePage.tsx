@@ -1,42 +1,39 @@
 import { useState } from 'react';
 import {
   Activity,
-  ArrowRight,
+  ArrowDown,
   Calendar,
   Check,
   ChevronDown,
-  Copy,
+  Clock,
   Cpu,
   Download,
   Dumbbell,
-  ExternalLink,
-  Globe,
+  Layers,
   Menu,
   Moon,
   QrCode,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Sun,
-  Terminal,
+  Tag,
   Trophy,
   X,
 } from 'lucide-react';
 import { useTheme } from './theme';
-import { PhoneShowcaseMockup } from './PhoneShowcaseMockup';
 import {
   ANDROID_INSTALL_STEPS,
+  APK_DOWNLOAD_PATH,
+  APK_FILE_NAME,
   APP_STATS,
   FAQ_ITEMS,
   FEATURE_HIGHLIGHTS,
-  IOS_PWA_STEPS,
   MEMBERSHIP_PLANS,
   RECOVERY_MUSCLES,
-  REPO_URLS,
   type FeatureHighlight,
 } from './showcaseData';
 
-type DownloadTab = 'android' | 'ios' | 'web';
+type DownloadTab = 'android' | 'ios';
 
 function FeatureIcon({
   name,
@@ -82,17 +79,6 @@ export function ShowcasePage() {
   const [downloadTab, setDownloadTab] = useState<DownloadTab>('android');
   const [promoApplied, setPromoApplied] = useState(false);
   const [openFaqId, setOpenFaqId] = useState<string>(FAQ_ITEMS[0].id);
-  const [copiedCommand, setCopiedCommand] = useState<string | null>(null);
-
-  const copyText = async (label: string, value: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopiedCommand(label);
-      window.setTimeout(() => setCopiedCommand(null), 1800);
-    } catch {
-      setCopiedCommand(null);
-    }
-  };
 
   const navLinks = [
     { href: '#features', label: 'Features' },
@@ -101,10 +87,6 @@ export function ShowcasePage() {
     { href: '#download', label: 'Download & Steps' },
     { href: '#faq', label: 'FAQ' },
   ];
-
-  const androidBuildCmd = `git clone ${REPO_URLS.appRepo}.git\ncd RepSync-App\nflutter pub get\nflutter build apk --release`;
-  const flutterWebCmd = `git clone ${REPO_URLS.appRepo}.git\ncd RepSync-App\nflutter pub get\nflutter run -d chrome`;
-  const webPwaRunCmd = `git clone https://github.com/LeiyJames/RepSync.git\ncd RepSync\nnpm install\nnpm run dev`;
 
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-main)] selection:bg-[var(--text-main)] selection:text-[var(--bg-canvas)]">
@@ -148,21 +130,12 @@ export function ShowcasePage() {
             </button>
 
             <a
-              href={REPO_URLS.appRepo}
-              target="_blank"
-              rel="noreferrer"
-              className="hidden items-center gap-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-card)] px-3 py-2 text-xs font-bold text-[var(--text-main)] transition-colors hover:border-[var(--text-muted)] sm:inline-flex"
-            >
-              GitHub App
-              <ExternalLink className="h-3 w-3" />
-            </a>
-
-            <a
-              href="#download"
+              href={APK_DOWNLOAD_PATH}
+              download={APK_FILE_NAME}
               className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--btn-bg)] px-3.5 py-2 text-xs font-extrabold text-[var(--btn-text)] transition-transform active:scale-95"
             >
               <Download className="h-3.5 w-3.5" />
-              <span>Get App</span>
+              <span>Download APK</span>
             </a>
 
             <button
@@ -189,85 +162,79 @@ export function ShowcasePage() {
                   {item.label}
                 </a>
               ))}
-              <a
-                href={REPO_URLS.appRepo}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center justify-between rounded-xl border border-[var(--border-main)] bg-[var(--bg-card)] px-3.5 py-2.5 text-sm font-bold text-[var(--text-main)]"
-              >
-                <span>GitHub: RepSync-App</span>
-                <ExternalLink className="h-4 w-4" />
-              </a>
             </div>
           </div>
         )}
       </header>
 
       <main id="top">
-        {/* HERO SECTION */}
+        {/* HERO SECTION — Clean Centered Editorial Layout */}
         <section className="relative overflow-hidden border-b border-[var(--border-subtle)]">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:py-20">
-            <div className="space-y-6 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-main)] bg-[var(--bg-card)] px-3 py-1.5">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--status-success)]" />
-                <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-[var(--text-muted)] uppercase">
-                  PRE-STORE BETA · ANDROID APK &amp; IOS PWA READY
-                </span>
-              </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-emerald-500/8 via-transparent to-transparent"
+          />
 
-              <h1 className="text-4xl font-black tracking-tight text-[var(--text-main)] sm:text-5xl lg:text-6xl lg:leading-[1.05]">
-                Know the gym floor before you pack your bag.
-              </h1>
-
-              <p className="max-w-xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
-                RepSync is your smart gym companion—check live floor occupancy, scan in with a
-                30-second anti-screenshot QR pass, track muscle fatigue on a 3D anatomy map, and
-                log PRs offline.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <a
-                  href="#download"
-                  onClick={() => setDownloadTab('android')}
-                  className="inline-flex items-center gap-2 rounded-2xl bg-[var(--btn-bg)] px-5 py-3.5 text-sm font-extrabold text-[var(--btn-text)] transition-transform active:scale-95"
-                >
-                  <Download className="h-4 w-4" />
-                  Download Android (.apk)
-                </a>
-
-                <a
-                  href="#download"
-                  onClick={() => setDownloadTab('ios')}
-                  className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border-main)] bg-[var(--bg-card)] px-5 py-3.5 text-sm font-bold text-[var(--text-main)] transition-colors hover:border-[var(--text-muted)]"
-                >
-                  <Smartphone className="h-4 w-4" />
-                  Install on iPhone (iOS)
-                </a>
-
-                <a
-                  href="#download"
-                  onClick={() => setDownloadTab('web')}
-                  className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-bold text-[var(--status-success)] transition-opacity hover:opacity-80"
-                >
-                  Run in Browser
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-              </div>
-
-              <div className="flex items-start gap-2.5 rounded-2xl border border-[var(--border-main)] bg-[var(--bg-card)] p-3.5 text-xs text-[var(--text-muted)]">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-success)]" />
-                <p>
-                  <strong className="font-semibold text-[var(--text-main)]">
-                    Not on Play Store or App Store yet:
-                  </strong>{' '}
-                  Follow our 4-step guide below to sideload the Android APK or install the instant
-                  iOS Safari Web App—complete with offline Demo Sign-In.
-                </p>
-              </div>
+          <div className="relative mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 sm:py-24">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-main)] bg-[var(--bg-card)] px-3.5 py-1.5">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--status-success)]" />
+              <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-[var(--text-muted)] uppercase">
+                PRE-STORE BETA · ANDROID APK READY
+              </span>
             </div>
 
-            <div className="lg:col-span-5">
-              <PhoneShowcaseMockup />
+            <h1 className="mt-6 text-4xl font-black tracking-tight text-[var(--text-main)] sm:text-6xl lg:text-[64px] lg:leading-[1.04]">
+              Know the gym floor before you pack your bag.
+            </h1>
+
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
+              RepSync is your smart gym companion—check live floor occupancy, scan in with a
+              30-second anti-screenshot QR pass, track muscle fatigue on a 3D anatomy map, and log
+              PRs offline.
+            </p>
+
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href={APK_DOWNLOAD_PATH}
+                download={APK_FILE_NAME}
+                className="inline-flex items-center gap-2 rounded-2xl bg-[var(--btn-bg)] px-6 py-4 text-sm font-extrabold text-[var(--btn-text)] transition-transform active:scale-95"
+              >
+                <Download className="h-4 w-4" />
+                Download Android (.apk)
+              </a>
+
+              <a
+                href="#download"
+                onClick={() => setDownloadTab('android')}
+                className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border-main)] bg-[var(--bg-card)] px-5 py-4 text-sm font-bold text-[var(--text-main)] transition-colors hover:border-[var(--text-muted)]"
+              >
+                <ArrowDown className="h-4 w-4" />
+                Installation Steps
+              </a>
+
+              <a
+                href="#download"
+                onClick={() => setDownloadTab('ios')}
+                className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border-main)] bg-[var(--bg-card)]/60 px-4 py-4 text-sm font-semibold text-[var(--text-dim)] transition-colors hover:text-[var(--text-muted)]"
+              >
+                <Smartphone className="h-4 w-4" />
+                <span>iOS</span>
+                <span className="rounded bg-[var(--bg-card-subtle)] px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-wider uppercase">
+                  Unavailable
+                </span>
+              </a>
+            </div>
+
+            <div className="mx-auto mt-8 flex max-w-2xl items-start gap-3 rounded-2xl border border-[var(--border-main)] bg-[var(--bg-card)] p-4 text-left text-xs text-[var(--text-muted)]">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-success)]" />
+              <p>
+                <strong className="font-semibold text-[var(--text-main)]">
+                  Not on Play Store or App Store yet:
+                </strong>{' '}
+                Tap Download above to save the Android APK directly to your phone, then follow the
+                quick 4-step install guide below—complete with offline Demo Sign-In. iOS is
+                unavailable for now.
+              </p>
             </div>
           </div>
         </section>
@@ -360,7 +327,7 @@ export function ShowcasePage() {
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-5">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--status-danger)]/35 bg-[var(--status-danger)]/10 px-3 py-1 font-mono text-[10px] font-bold tracking-wider text-[var(--status-danger)] uppercase">
-                <Sparkles className="h-3 w-3" />
+                <Layers className="h-3 w-3" />
                 NEW IN MOBILE BETA
               </span>
               <h2 className="text-3xl font-black tracking-tight text-[var(--text-main)] sm:text-4xl">
@@ -483,7 +450,7 @@ export function ShowcasePage() {
                   : 'border-[var(--border-main)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
               }`}
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <Tag className="h-3.5 w-3.5" />
               <span>
                 {promoApplied ? 'WELCOME200 Applied (-₱200)' : 'Preview WELCOME200 (-₱200)'}
               </span>
@@ -548,15 +515,16 @@ export function ShowcasePage() {
 
                   <div className="mt-6 pt-2">
                     <a
-                      href="#download"
+                      href={APK_DOWNLOAD_PATH}
+                      download={APK_FILE_NAME}
                       className={`flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-3 text-xs font-extrabold transition-transform active:scale-95 ${
                         plan.highlighted
                           ? 'bg-[var(--btn-bg)] text-[var(--btn-text)]'
                           : 'border border-[var(--border-main)] bg-[var(--bg-canvas)] text-[var(--text-main)] hover:border-[var(--text-muted)]'
                       }`}
                     >
-                      Get Free App &amp; Try Demo
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <Download className="h-3.5 w-3.5" />
+                      Download Free App (.apk)
                     </a>
                   </div>
                 </div>
@@ -591,46 +559,50 @@ export function ShowcasePage() {
                 Download RepSync &amp; Install in 2 Minutes
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
-                Because RepSync isn’t listed on Google Play or the Apple App Store yet, choose your
-                device below for direct download links and step-by-step installation instructions.
+                Because RepSync isn’t published on Google Play or the Apple App Store yet, tap the
+                direct download button below to install on Android. iOS support is currently
+                unavailable.
               </p>
             </div>
 
             <div className="mt-8 inline-flex flex-wrap gap-2 rounded-2xl border border-[var(--border-main)] bg-[var(--bg-canvas)] p-1.5">
-              {(
-                [
-                  { id: 'android', label: 'Android (.apk Sideload)', icon: Download },
-                  { id: 'ios', label: 'iPhone / iPad (iOS)', icon: Smartphone },
-                  { id: 'web', label: 'Browser / Run Locally', icon: Globe },
-                ] as const
-              ).map((tab) => {
-                const Icon = tab.icon;
-                const active = downloadTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setDownloadTab(tab.id)}
-                    className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-colors ${
-                      active
-                        ? 'bg-[var(--btn-bg)] text-[var(--btn-text)]'
-                        : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
-                    }`}
-                  >
-                    <Icon className="h-3.5 w-3.5" />
-                    {tab.label}
-                  </button>
-                );
-              })}
+              <button
+                type="button"
+                onClick={() => setDownloadTab('android')}
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-colors ${
+                  downloadTab === 'android'
+                    ? 'bg-[var(--btn-bg)] text-[var(--btn-text)]'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
+                }`}
+              >
+                <Download className="h-3.5 w-3.5" />
+                Android (.apk)
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setDownloadTab('ios')}
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-colors ${
+                  downloadTab === 'ios'
+                    ? 'bg-[var(--btn-bg)] text-[var(--btn-text)]'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
+                }`}
+              >
+                <Smartphone className="h-3.5 w-3.5" />
+                <span>iPhone / iPad (iOS)</span>
+                <span className="rounded bg-[var(--bg-card-subtle)] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[var(--text-dim)] uppercase">
+                  Unavailable
+                </span>
+              </button>
             </div>
 
             {downloadTab === 'android' && (
               <div className="mt-8 grid gap-6 lg:grid-cols-12">
-                <div className="space-y-4 lg:col-span-5">
+                <div className="lg:col-span-5">
                   <div className="rounded-3xl border border-[var(--border-main)] bg-[var(--bg-canvas)] p-6">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-[10px] font-bold tracking-widest text-[var(--status-success)] uppercase">
-                        ANDROID PACKAGE (.APK)
+                        DIRECT ANDROID DOWNLOAD
                       </span>
                       <span className="rounded-md border border-[var(--border-main)] bg-[var(--bg-card)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--text-muted)]">
                         v1.0.0-beta
@@ -641,34 +613,23 @@ export function ShowcasePage() {
                       RepSync for Android
                     </h3>
                     <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
-                      Compatible with Android 6.0 (API 23) and above. Includes live floor telemetry,
-                      rotating QR pass, 3D muscle recovery map, and offline Demo Mode.
+                      Tap below to download <span className="font-mono">RepSync.apk</span> directly
+                      onto your phone. Open the downloaded file to launch the Android installer—no
+                      extra accounts required.
                     </p>
 
-                    <div className="mt-5 space-y-2.5">
+                    <div className="mt-6">
                       <a
-                        href={REPO_URLS.appReleases}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--btn-bg)] px-5 py-3.5 text-sm font-extrabold text-[var(--btn-text)] transition-transform active:scale-95"
+                        href={APK_DOWNLOAD_PATH}
+                        download={APK_FILE_NAME}
+                        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--btn-bg)] px-5 py-4 text-sm font-extrabold text-[var(--btn-text)] transition-transform active:scale-95"
                       >
                         <Download className="h-4 w-4" />
-                        Download APK on GitHub Releases
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
-
-                      <a
-                        href={REPO_URLS.appRepo}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex w-full items-center justify-center gap-2 rounded-2xl border border-[var(--border-main)] bg-[var(--bg-card)] px-5 py-3 text-xs font-bold text-[var(--text-main)] transition-colors hover:border-[var(--text-muted)]"
-                      >
-                        View Flutter Source Code (RepSync-App)
-                        <ExternalLink className="h-3.5 w-3.5" />
+                        Download RepSync APK
                       </a>
                     </div>
 
-                    <div className="mt-5 grid grid-cols-2 gap-2.5 border-t border-[var(--border-subtle)] pt-4 font-mono text-[11px]">
+                    <div className="mt-6 grid grid-cols-2 gap-2.5 border-t border-[var(--border-subtle)] pt-4 font-mono text-[11px]">
                       <div>
                         <p className="text-[var(--text-dim)]">MIN ANDROID</p>
                         <p className="font-bold text-[var(--text-main)]">6.0+ (SDK 23)</p>
@@ -678,35 +639,6 @@ export function ShowcasePage() {
                         <p className="font-bold text-[var(--text-main)]">Internet, Camera</p>
                       </div>
                     </div>
-                  </div>
-
-                  <div className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-canvas)] p-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="flex items-center gap-1.5 font-mono text-[10px] font-bold text-[var(--text-dim)] uppercase">
-                        <Terminal className="h-3.5 w-3.5" />
-                        Or build APK directly from source
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => copyText('apk', androidBuildCmd)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-main)] bg-[var(--bg-card)] px-2 py-1 font-mono text-[10px] font-bold text-[var(--text-main)]"
-                      >
-                        {copiedCommand === 'apk' ? (
-                          <>
-                            <Check className="h-3 w-3 text-[var(--status-success)]" />
-                            Copied
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="h-3 w-3" />
-                            Copy
-                          </>
-                        )}
-                      </button>
-                    </div>
-                    <pre className="mt-2.5 overflow-x-auto rounded-xl bg-[var(--bg-card)] p-3 font-mono text-[11px] leading-relaxed text-[var(--text-muted)]">
-                      {androidBuildCmd}
-                    </pre>
                   </div>
                 </div>
 
@@ -739,149 +671,32 @@ export function ShowcasePage() {
             )}
 
             {downloadTab === 'ios' && (
-              <div className="mt-8 grid gap-6 lg:grid-cols-12">
-                <div className="space-y-4 lg:col-span-5">
-                  <div className="rounded-3xl border border-[var(--border-main)] bg-[var(--bg-canvas)] p-6">
-                    <span className="font-mono text-[10px] font-bold tracking-widest text-[var(--status-info)] uppercase">
-                      IOS PRE-APP STORE ACCESS
-                    </span>
-                    <h3 className="mt-3 text-2xl font-black text-[var(--text-main)]">
-                      RepSync on iPhone &amp; iPad
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
-                      Apple does not permit direct browser APK/IPA installs without App Store or
-                      TestFlight signing. Use the instant Safari Web App (PWA) today—zero computer
-                      required—or check TestFlight / Xcode beta availability.
-                    </p>
-
-                    <div className="mt-5 space-y-2.5">
-                      <a
-                        href={REPO_URLS.webPlatformRepo}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--btn-bg)] px-5 py-3.5 text-sm font-extrabold text-[var(--btn-text)] transition-transform active:scale-95"
-                      >
-                        <Globe className="h-4 w-4" />
-                        {REPO_URLS.hasLiveWebAppUrl
-                          ? 'Open Member Web App (Add to Home Screen)'
-                          : 'Open RepSync Web PWA Repo'}
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
-
-                      <a
-                        href={REPO_URLS.appReleases}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex w-full items-center justify-center gap-2 rounded-2xl border border-[var(--border-main)] bg-[var(--bg-card)] px-5 py-3 text-xs font-bold text-[var(--text-main)]"
-                      >
-                        Check TestFlight / iOS Release Notes
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
-                    </div>
+              <div className="mt-8">
+                <div className="max-w-2xl rounded-3xl border border-[var(--border-main)] bg-[var(--bg-canvas)] p-6 sm:p-8">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-main)] bg-[var(--bg-card)] px-3 py-1 font-mono text-[10px] font-bold tracking-wider text-[var(--text-dim)] uppercase">
+                    <Clock className="h-3.5 w-3.5" />
+                    UNAVAILABLE FOR NOW
                   </div>
-                </div>
 
-                <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-                  {IOS_PWA_STEPS.map((item) => (
-                    <div
-                      key={item.step}
-                      className="flex flex-col justify-between rounded-2xl border border-[var(--border-main)] bg-[var(--bg-canvas)] p-5"
-                    >
-                      <div>
-                        <span className="inline-flex h-7 w-9 items-center justify-center rounded-lg border border-[var(--border-main)] bg-[var(--bg-card)] font-mono text-xs font-black text-[var(--status-info)]">
-                          {item.step}
-                        </span>
-                        <h4 className="mt-3 text-base font-extrabold text-[var(--text-main)]">
-                          {item.title}
-                        </h4>
-                        <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
-                          {item.detail}
-                        </p>
-                      </div>
-                      {item.note && (
-                        <p className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 font-mono text-[10px] text-[var(--text-dim)]">
-                          {item.note}
-                        </p>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {downloadTab === 'web' && (
-              <div className="mt-8 grid gap-6 lg:grid-cols-12">
-                <div className="rounded-3xl border border-[var(--border-main)] bg-[var(--bg-canvas)] p-6 lg:col-span-6">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="flex items-center gap-1.5 font-mono text-[10px] font-bold text-[var(--status-success)] uppercase">
-                      <Terminal className="h-3.5 w-3.5" />
-                      Run Member Web PWA in Browser
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => copyText('pwa', webPwaRunCmd)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-main)] bg-[var(--bg-card)] px-2.5 py-1 font-mono text-[10px] font-bold text-[var(--text-main)]"
-                    >
-                      {copiedCommand === 'pwa' ? (
-                        <>
-                          <Check className="h-3 w-3 text-[var(--status-success)]" />
-                          Copied
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3 w-3" />
-                          Copy
-                        </>
-                      )}
-                    </button>
-                  </div>
-                  <pre className="mt-3 overflow-x-auto rounded-2xl bg-[var(--bg-card)] p-4 font-mono text-xs leading-relaxed text-[var(--text-muted)]">
-                    {webPwaRunCmd}
-                  </pre>
-                  <div className="mt-4 flex flex-wrap gap-3">
-                    <a
-                      href={REPO_URLS.webPlatformRepo}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-2xl bg-[var(--btn-bg)] px-4 py-2.5 text-xs font-extrabold text-[var(--btn-text)]"
-                    >
-                      {REPO_URLS.hasLiveWebAppUrl ? 'Open Live Web App' : 'Open RepSync Web Repo'}
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
-                </div>
-
-                <div className="rounded-3xl border border-[var(--border-main)] bg-[var(--bg-canvas)] p-6 lg:col-span-6">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="flex items-center gap-1.5 font-mono text-[10px] font-bold text-[var(--text-dim)] uppercase">
-                      <Terminal className="h-3.5 w-3.5" />
-                      Run Flutter Mobile App in Chrome
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => copyText('web', flutterWebCmd)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-main)] bg-[var(--bg-card)] px-2.5 py-1 font-mono text-[10px] font-bold text-[var(--text-main)]"
-                    >
-                      {copiedCommand === 'web' ? (
-                        <>
-                          <Check className="h-3 w-3 text-[var(--status-success)]" />
-                          Copied
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3 w-3" />
-                          Copy
-                        </>
-                      )}
-                    </button>
-                  </div>
-                  <pre className="mt-3 overflow-x-auto rounded-2xl bg-[var(--bg-card)] p-4 font-mono text-xs leading-relaxed text-[var(--text-muted)]">
-                    {flutterWebCmd}
-                  </pre>
-                  <p className="mt-3 text-xs text-[var(--text-dim)]">
-                    Runs in automatic offline/demo fallback mode out of the box, with all 5 tabs and
-                    the 3D muscle recovery map enabled.
+                  <h3 className="mt-4 text-2xl font-black text-[var(--text-main)]">
+                    RepSync for iOS is Not Available Yet
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                    We are currently focused on the Android APK release while preparing Apple App
+                    Store / TestFlight distribution. Check back soon for iPhone and iPad download
+                    availability.
                   </p>
+
+                  <div className="mt-6">
+                    <button
+                      type="button"
+                      onClick={() => setDownloadTab('android')}
+                      className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border-main)] bg-[var(--bg-card)] px-4 py-2.5 text-xs font-bold text-[var(--text-main)] hover:border-[var(--text-muted)]"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      Switch to Android (.apk) Download
+                    </button>
+                  </div>
                 </div>
               </div>
             )}
@@ -955,29 +770,17 @@ export function ShowcasePage() {
             <a href="#features" className="hover:text-[var(--text-main)]">
               Features
             </a>
+            <a href="#recovery" className="hover:text-[var(--text-main)]">
+              3D Recovery
+            </a>
             <a href="#pricing" className="hover:text-[var(--text-main)]">
               Pricing
             </a>
             <a href="#download" className="hover:text-[var(--text-main)]">
-              Download
+              Download APK
             </a>
-            <a
-              href={REPO_URLS.appRepo}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 hover:text-[var(--text-main)]"
-            >
-              RepSync-App
-              <ExternalLink className="h-3 w-3" />
-            </a>
-            <a
-              href={REPO_URLS.websiteRepo}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 hover:text-[var(--text-main)]"
-            >
-              RepSync-Website
-              <ExternalLink className="h-3 w-3" />
+            <a href="#faq" className="hover:text-[var(--text-main)]">
+              FAQ
             </a>
           </div>
         </div>
